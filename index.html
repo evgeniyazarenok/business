@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evgeniy Azarenok — Executive Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #161618;
+            --text-main: #f4f4f5;
+            --text-secondary: #71717a;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+        }
+
+        /* --- POP-UP --- */
+        #introPopup {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 11, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .popup-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 40px 32px;
+            border-radius: 24px;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .popup-avatar {
+            width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
+            margin-bottom: 24px; border: 2px solid var(--border);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .popup-content h2 { font-size: 22px; margin-bottom: 16px; color: #fff; letter-spacing: -0.01em; line-height: 1.3; }
+        .popup-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; font-weight: 300; line-height: 1.6; }
+        .popup-content p:last-of-type { margin-bottom: 32px; }
+
+        .close-btn {
+            background: var(--accent); color: #fff; border: none; padding: 16px 48px;
+            border-radius: 100px; font-size: 16px; font-weight: 600; cursor: pointer;
+            transition: var(--transition); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            position: relative; z-index: 10001;
+        }
+        .close-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px var(--accent-glow); }
+
+        /* --- CONTENT --- */
+        .container { width: 100%; max-width: 800px; margin: 0 auto; padding: 0 24px; }
+        header.top-bar { padding: 48px 0 20px; }
+        .name-label { font-size: 14px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.2em; }
+
+        .hero { padding-bottom: 30px; }
+        #roleTitle { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.1; color: #fff; }
+        #positioning { font-size: 18px; color: var(--text-secondary); font-weight: 300; max-width: 650px; }
+
+        .nav-wrapper {
+            position: -webkit-sticky; position: sticky; top: 0;
+            background: rgba(10, 10, 11, 0.95); backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); z-index: 1000;
+            margin: 0 -24px 40px; padding: 16px 24px; border-bottom: 1px solid var(--border);
+        }
+
+        .role-selector { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; }
+        .role-selector::-webkit-scrollbar { display: none; }
+
+        .role-btn {
+            background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+            padding: 10px 22px; border-radius: 100px; font-size: 14px; font-weight: 500;
+            white-space: nowrap; cursor: pointer; transition: var(--transition); position: relative;
+        }
+        .role-btn.active { 
+            background: var(--accent); color: #fff; border-color: var(--accent);
+            box-shadow: 0 0 25px var(--accent-glow), 0 0 10px rgba(59, 130, 246, 0.4);
+            transform: scale(1.02);
+        }
+
+        #dynamicContent { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        section { margin-bottom: 60px; }
+        .label {
+            font-size: 11px; text-transform: uppercase; color: var(--text-secondary);
+            letter-spacing: 0.15em; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+        }
+        .label::after { content: ""; height: 1px; background: var(--border); flex-grow: 1; }
+
+        .grid-list { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        .list-item { 
+            font-size: 16px; color: var(--text-main); display: flex; align-items: center; gap: 12px; padding-left: 4px;
+        }
+        .list-item::before {
+            content: ""; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink: 0;
+        }
+
+        .exp-card { border-left: 1px solid var(--border); padding-left: 24px; margin-bottom: 40px; }
+        .exp-co { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #fff; }
+        .exp-date { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .exp-role { font-size: 15px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+        .bullets { list-style: none; }
+        .bullets li { font-size: 15px; color: #a1a1aa; margin-bottom: 10px; padding-left: 18px; position: relative; }
+        .bullets li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+        .res-tag { margin-top: 16px; padding: 14px; background: rgba(59, 130, 246, 0.08); border-radius: 8px; border-left: 3px solid var(--accent); font-size: 14px; color: #dbeafe; }
+
+        footer { padding: 60px 0 140px; text-align: center; overflow: hidden; }
+        .note-wrap { position: relative; display: inline-block; max-width: 100%; padding: 0 40px; }
+        .handwritten { font-family: 'Caveat', cursive; font-size: 26px; color: var(--accent); transform: rotate(-2deg); display: inline-block; line-height: 1.2; }
+        .arrow { position: absolute; width: 38px; top: -12px; right: 0px; transform: rotate(10deg); color: var(--accent); }
+
+        .cta-link { 
+            display: inline-flex; align-items: center; gap: 12px; margin-top: 50px; 
+            color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 18px 36px; border-radius: 100px; transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); animation: pulse-glow 3s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 10px 40px rgba(59, 130, 246, 0.6); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); transform: scale(1); }
+        }
+
+        @media (min-width: 768px) {
+            .grid-list { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+            #roleTitle { font-size: 52px; }
+            .handwritten { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="introPopup">
+        <div class="popup-content">
+            <img src="avatar.jpg" alt="Evgeniy Azarenok" class="popup-avatar" onerror="this.style.display='none'">
+            <h2>Hello, I&nbsp;am Evgeniy Azarenok,<br>and this is&nbsp;my digital card.</h2>
+            <p>In&nbsp;every position, I&nbsp;always managed multiple projects and&nbsp;had to&nbsp;fix processes both globally and&nbsp;locally. That is&nbsp;why my&nbsp;career path is&nbsp;more like a&nbsp;set of&nbsp;effective tools than just a&nbsp;list of&nbsp;titles.</p>
+            <p>Here, my&nbsp;15+ years of&nbsp;experience and&nbsp;thousands of&nbsp;solved tasks are presented through 6&nbsp;key roles, described in&nbsp;plain language.</p>
+            <p><strong>Choose the&nbsp;area that is&nbsp;most important for your business right now.</strong></p>
+            <button class="close-btn" onclick="closePopup()">Got it</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="top-bar"><div class="name-label">Evgeniy Azarenok</div></header>
+        <div class="hero">
+            <h1 id="roleTitle">...</h1>
+            <p id="positioning">Loading profile...</p>
+        </div>
+    </div>
+
+    <nav class="nav-wrapper">
+        <div class="container">
+            <div class="role-selector" id="roleSelector"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="dynamicContent">
+            <section>
+                <div class="label">Expertise</div>
+                <div class="grid-list" id="skillsGrid"></div>
+            </section>
+            <section>
+                <div class="label">Experience in&nbsp;this role</div>
+                <div id="experienceList"></div>
+            </section>
+            <section>
+                <div class="label">Common Tasks</div>
+                <div class="grid-list" id="tasksGrid"></div>
+            </section>
+            <section>
+                <div class="label">Key Value</div>
+                <div id="valueParagraph" style="font-size: 20px; font-weight: 300; font-style: italic; color: #e4e4e7; line-height: 1.6;"></div>
+            </section>
+        </div>
+
+        <footer>
+            <div class="note-wrap">
+                <div class="handwritten">Check other roles in&nbsp;the&nbsp;menu above</div>
+                <svg class="arrow" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 40C20 35 40 25 35 10M35 10L25 15M35 10L40 20" stroke-linecap="round"/></svg>
+            </div>
+            <br>
+            <a href="https://t.me/azarenokk" class="cta-link" target="_blank">
+                <span>Discuss a&nbsp;project in&nbsp;Telegram</span>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        function closePopup() {
+            const popup = document.getElementById('introPopup');
+            popup.style.opacity = '0';
+            popup.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                popup.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 400);
+        }
+
+        const DATA = {
+            growth: {
+                label: "Growth / Commerce",
+                title: "Head of&nbsp;Growth",
+                pos: "I&nbsp;build and&nbsp;scale revenue systems by&nbsp;combining marketing, sales, and&nbsp;operations into a&nbsp;single managed model.",
+                skills: ["Revenue architecture", "Growth strategy", "Team scaling", "Go-to-market strategies", "Business economics"],
+                tasks: ["Turning sales into a&nbsp;managed pipeline", "Revenue forecasting", "Launching new acquisition channels"],
+                value: "I&nbsp;transform chaotic teams and&nbsp;marketing into managed systems of&nbsp;predictable growth.",
+                exp: [
+                    { co: "MDP (ex&nbsp;BBDO Group)", date: "2021-2025", role: "Head of&nbsp;Business Development", bullets: ["Transformed New Business into a&nbsp;Growth Department","Launched revenue forecasting and&nbsp;project scoring systems", "Diversified client portfolio after global brands left the&nbsp;market", "Personally closed deals with&nbsp;$200k+ annual media budgets"], res: "Maintained business stability and&nbsp;revenue during crisis periods." },
+                    { co: "Mavens", date: "2025-present", role: "Strategic Partner", bullets: ["Packaging service products for Bali and&nbsp;Dubai markets", "Working with&nbsp;developers and&nbsp;investors in&nbsp;real estate", "Launching high-ticket business lines"], res: "Market expansion and&nbsp;agency product scaling." },
+                    { co: "Private Practice", date: "2019-present", role: "Fractional CCO", bullets: ["Auditing and&nbsp;rebuilding commercial units", "Setting up&nbsp;lead generation with&nbsp;focus on&nbsp;lower CAC", "Revenue growth by&nbsp;fixing bottlenecks in&nbsp;the&nbsp;sales funnel"], res: "Ensuring transparency and&nbsp;predictable commercial results." }
+                ]
+            },
+            cmo: {
+                label: "Marketing",
+                title: "Chief Marketing Officer",
+                pos: "Marketing strategist and&nbsp;practitioner. I&nbsp;build promotion ecosystems for corporations and&nbsp;small businesses.",
+                skills: ["Digital & Offline Marketing", "Brand & Media Campaigns", "Awareness & Performance", "CRM & Retention"],
+                tasks: ["Client service & retention", "Strategic and&nbsp;tactical planning", "End-to-end analytics"],
+                value: "I&nbsp;build transparent and&nbsp;effective marketing that works equally well for both brand image and&nbsp;sales.",
+                exp: [
+                    { co: "Dentsu / AdWatch", date: "2013-2019", role: "Account Group Head", bullets: ["360 support: Phillip Morris, KFC, Aeroflot", "Managing ad&nbsp;strategies and&nbsp;budgets", "Adapting global approaches for local market needs"], res: "Increased media investment efficiency by&nbsp;more than 20%." },
+                    { co: "MDP (ex&nbsp;BBDO Group)", date: "2021-2025", role: "Head of&nbsp;Business Development", bullets: ["Developing marketing plans for key group clients", "Quality control for complex performance campaigns", "Working with&nbsp;Real Estate, FMCG, Auto, and&nbsp;Banking"], res: "Retention and&nbsp;growth of&nbsp;the&nbsp;largest client portfolio." },
+                    { co: "Private Practice", date: "2019-present", role: "External CMO / Lead Strategist", bullets: ["Managing direct clients in&nbsp;SME segment", "Product packaging and&nbsp;sales funnel setup", "Lead cost optimization and&nbsp;traffic scaling"], res: "Significant sales growth by&nbsp;bringing order to&nbsp;marketing." },
+                    { co: "Adventum, Digital Guru, SVAMedia", date: "2010-2016", role: "Performance & Account Manager", bullets: ["Managing key agency clients", "Media planning and&nbsp;customer service", "CRM implementation and&nbsp;reporting automation"], res: "Scaled client service during early growth stages." }
+                ]
+            },
+            coo: {
+                label: "Operations",
+                title: "Chief Operating Officer",
+                pos: "I&nbsp;bring order to&nbsp;processes, teams, and&nbsp;regulations. Removing chaos and&nbsp;'firefighting' mode.",
+                skills: ["Process design", "Organizational structure", "KPI systems", "Crisis management"],
+                tasks: ["Eliminating team burnout", "Optimizing department structures", "Implementing clear workflows and&nbsp;rules"],
+                value: "I&nbsp;make business transparent, predictable, and&nbsp;easy to&nbsp;manage for the&nbsp;owner.",
+                exp: [
+                    { co: "MDP / BBDO", date: "2021-2025", role: "Head of&nbsp;Business Development", bullets: ["Optimized incoming task management", "Implemented clear rules for cross-department work", "Reduced team burnout through transparent KPIs"], res: "Chaos reduction, higher product quality, and&nbsp;predictable deadlines." },
+                    { co: "TDI Group", date: "2020-2021", role: "Operations Consultant", bullets: ["Building digital department processes from scratch", "Developing grading and&nbsp;training systems for staff", "Upgrading processes as&nbsp;specialists grow their skills"], res: "Formed a&nbsp;stable and&nbsp;professional digital team." },
+                    { co: "Dentsu / Adwatch", date: "2018-2019", role: "Account Group Head", bullets: ["Writing processes and&nbsp;standard operating procedures", "Adapting workflows for account managers and&nbsp;planners", "Optimizing interaction between holding departments"], res: "Improved operational efficiency of&nbsp;client services." },
+                    { co: "Digital GURU / SVAMedia / Adventum", date: "2010-2016", role: "Account Manager", bullets: ["Integrating task managers into team workflows", "Process architecture and&nbsp;quality control setup", "System fine-tuning for quality management"], res: "Systemic quality improvement at&nbsp;early career stages." }
+                ]
+            },
+            bizdev: {
+                label: "Development",
+                title: "Business Development Director",
+                pos: "Systematically attracting major clients and&nbsp;building strategic partnerships.",
+                skills: ["Business growth", "Tender management", "Partnerships", "Deal structuring"],
+                tasks: ["Winning large contracts", "Developing new product lines", "Sales funnel optimization"],
+                value: "I&nbsp;create a&nbsp;system where new major contracts become a&nbsp;regularity, not an&nbsp;accident.",
+                exp: [
+                    { co: "MDP / ex-BBDO", date: "2021-2025", role: "Head of&nbsp;Business Development", bullets: ["Participating in&nbsp;tenders for major global brands", "Developing strategies for new market niches", "Implementing lead scoring systems"], res: "Revenue diversification during market crisis." },
+                    { co: "Dentsu / Adwatch", date: "2016-2019", role: "Account Group Head", bullets: ["Winning tenders for existing clients with&nbsp;automatic renewal", "Scaling budgets through new service offerings", "Active role in&nbsp;holding's new business initiatives"], res: "Retention and&nbsp;revenue growth within the&nbsp;key client list." }
+                ]
+            },
+            crisis: {
+                label: "Crisis",
+                title: "Crisis Manager",
+                pos: "Solving critical tasks when there is&nbsp;no time and&nbsp;results were needed yesterday.",
+                skills: ["Firefighting", "Rapid decisions", "Resource optimization", "Crisis management"],
+                tasks: ["ASAP launches", "Saving burning deadlines", "Finding sense in&nbsp;chaos"],
+                value: "I&nbsp;find and&nbsp;implement working solutions under tight deadlines and&nbsp;limited resources.",
+                exp: [
+                    { co: "MDP / BBDO", date: "2021-2025", role: "Head of&nbsp;Business Development", bullets: ["Renewing client list during global brand exits", "Inventory restructuring after Google and&nbsp;Meta shutdown", "Maintaining department viability during uncertainty"], res: "Adapted business to&nbsp;new market realities in&nbsp;just 5&nbsp;months." },
+                    { co: "Private Practice", date: "2019-present", role: "Crisis Manager", bullets: ["Building ad&nbsp;ecosystems weeks before media launch", "Solving dead-end project situations at&nbsp;the&nbsp;final stage", "Managing teams during extreme talent shortages"], res: "Launched critical projects without missing deadlines." }
+                ]
+            },
+            consultant: {
+                label: "Consulting",
+                title: "Strategic Consultant",
+                pos: "External expert for deep business diagnostics and&nbsp;transformation.",
+                skills: ["Business diagnostics", "Strategic sessions", "Operations audit", "Executive coaching"],
+                tasks: ["Planning sessions", "Marketing and&nbsp;sales audits", "Transformation design"],
+                value: "I&nbsp;provide the&nbsp;owner with&nbsp;an objective view of&nbsp;the&nbsp;business and&nbsp;a step-by-step action plan.",
+                exp: [
+                    { co: "Mavens", date: "2025-present", role: "Strategic Partner", bullets: ["GTM strategies for new markets (Bali, Dubai)", "Packaging agency products for international standards", "Analyzing and&nbsp;optimizing agency structure"], res: "Business scaling through new markets and&nbsp;products." },
+                    { co: "TDI Group", date: "2020-2021", role: "Digital Transformation Consultant", bullets: ["Advising teams and&nbsp;clients on&nbsp;digital integration", "Bringing digital expertise to&nbsp;traditional offline processes", "Training staff and&nbsp;building digital units from zero"], res: "Increased agency competitiveness through modern tools." },
+                    { co: "SME Segment", date: "2019-present", role: "Strategic Consultant", bullets: ["Deep audit of&nbsp;current processes and&nbsp;resources", "Creating clear and&nbsp;transparent 1-year growth plans", "Mentoring teams during implementation phase"], res: "Significant growth by&nbsp;fixing systemic management errors." },
+                    { co: "Private Practice", date: "2019-present", role: "Consultant", bullets: ["Diagnostic of&nbsp;org structure and&nbsp;finding efficiency gaps", "Developing Go-To-Market strategies for new products", "Facilitating strategic sessions for owners"], res: "Formed long-term transformation roadmaps for businesses." }
+                ]
+            }
+        };
+
+        function switchRole(key, btn) {
+            const data = DATA[key];
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+
+            document.getElementById('roleTitle').innerHTML = data.title;
+            document.getElementById('positioning').innerHTML = data.pos;
+            document.getElementById('valueParagraph').innerHTML = data.value;
+            document.getElementById('skillsGrid').innerHTML = data.skills.map(s => `<div class="list-item">${s}</div>`).join('');
+            document.getElementById('tasksGrid').innerHTML = data.tasks.map(t => `<div class="list-item">${t}</div>`).join('');
+            document.getElementById('experienceList').innerHTML = data.exp.map(e => `
+                <div class="exp-card">
+                    <div class="exp-date">${e.date}</div>
+                    <div class="exp-co">${e.co}</div>
+                    <div class="exp-role">${e.role}</div>
+                    <ul class="bullets">${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                    <div class="res-tag">${e.res}</div>
+                </div>
+            `).join('');
+        }
+
+        const selector = document.getElementById('roleSelector');
+        Object.keys(DATA).forEach((key, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'role-btn' + (index === 0 ? ' active' : '');
+            btn.textContent = DATA[key].label;
+            btn.onclick = () => {
+                switchRole(key, btn);
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            };
+            selector.appendChild(btn);
+        });
+        
+        switchRole('growth');
+    </script>
+</body>
+</html>
